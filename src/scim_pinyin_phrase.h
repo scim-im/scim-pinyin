@@ -11,8 +11,7 @@
  *
  */
 
-#if !defined (__SCIM_PINYIN_PHRASE_H)
-#define __SCIM_PINYIN_PHRASE_H
+#pragma once
 
 using namespace scim;
 
@@ -91,7 +90,6 @@ public:
 //////////////////////////////////////////////////////////////////////////////
 //declaration of PinyinPhrase comparision class
 class PinyinPhraseLessThan
-	: public std::binary_function <PinyinPhrase, PinyinPhrase, bool>
 {
 	PinyinKeyLessThan m_less;
 public:
@@ -105,7 +103,6 @@ public:
 };
 
 class PinyinPhraseEqualTo
-	: public std::binary_function <PinyinPhrase, PinyinPhrase, bool>
 {
 	PinyinKeyEqualTo m_equal;
 public:
@@ -119,8 +116,6 @@ public:
 };
 
 class PinyinPhraseLessThanByOffset
-	: public std::binary_function < std::pair <uint32, uint32>,
-									std::pair <uint32, uint32>, bool >
 {
 	PinyinPhraseLib *m_lib;
 	PinyinKeyLessThan m_less;
@@ -138,8 +133,6 @@ public:
 };
 
 class PinyinPhraseEqualToByOffset
-	: public std::binary_function < std::pair <uint32, uint32>,
-									std::pair <uint32, uint32>, bool >
 {
 	PinyinPhraseLib *m_lib;
 	PinyinKeyEqualTo m_equal;
@@ -157,8 +150,6 @@ public:
 };
 
 class PinyinPhrasePinyinLessThanByOffset
-	: public std::binary_function < std::pair <uint32, uint32>,
-									std::pair <uint32, uint32>, bool >
 {
 	PinyinPhraseLib *m_lib;
 	PinyinKeyLessThan m_less;
@@ -176,8 +167,6 @@ public:
 };
 
 class PinyinPhrasePhraseLessThanByOffset
-	: public std::binary_function < std::pair <uint32, uint32>,
-									std::pair <uint32, uint32>, bool >
 {
 	PinyinPhraseLib *m_lib;
 public:
@@ -680,7 +669,6 @@ PinyinPhrase::get_phrase () const
 		return m_lib->get_phrase (m_phrase_offset);
 	return Phrase ();
 }
-#endif
 /*
 vi:ts=4:nowrap:ai
 */

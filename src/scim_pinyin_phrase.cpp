@@ -19,6 +19,7 @@
 #define Uses_STL_UTILITY
 #define Uses_STL_IOMANIP
 #define Uses_C_STDIO
+#define Uses_C_STRING
 #define Uses_SCIM_UTILITY
 #define Uses_SCIM_SERVER
 #define Uses_SCIM_ICONV

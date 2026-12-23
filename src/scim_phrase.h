@@ -10,8 +10,7 @@
  * $Id: scim_phrase.h,v 1.1.1.1 2005/01/06 13:30:58 suzhe Exp $
  */
 
-#if !defined (__SCIM_PHRASE_H)
-#define __SCIM_PHRASE_H
+#pragma once
 
 /*  The structure of phrase lib:
  *
@@ -205,7 +204,6 @@ private:
 };
 
 class PhraseLessThan
-	: public std::binary_function <Phrase, Phrase, bool>
 {
 public:
 	bool operator () (const Phrase &lhs,
@@ -213,7 +211,6 @@ public:
 };
 
 class PhraseLessThanByFrequency
-	: public std::binary_function <Phrase, Phrase, bool>
 {
 public:
 	bool operator () (const Phrase &lhs,
@@ -221,7 +218,6 @@ public:
 };
 
 class PhraseEqualTo
-	: public std::binary_function <Phrase, Phrase, bool>
 {
 public:
 	bool operator () (const Phrase &lhs,
@@ -229,7 +225,6 @@ public:
 };
 
 class PhraseExactLessThan
-	: public std::binary_function <Phrase, Phrase, bool>
 {
 public:
 	bool operator () (const Phrase &lhs,
@@ -237,7 +232,6 @@ public:
 };
 
 class PhraseExactEqualTo
-	: public std::binary_function <Phrase, Phrase, bool>
 {
 public:
 	bool operator () (const Phrase &lhs,
@@ -245,7 +239,6 @@ public:
 };
 
 class PhraseLessThanByOffset
-	: public std::binary_function <uint32, uint32, bool>
 {
 	PhraseLessThan m_lt;
 	PhraseLib *m_lib;
@@ -260,7 +253,6 @@ public:
 };
 
 class PhraseEqualToByOffset
-	: public std::binary_function <uint32, uint32, bool>
 {
 	PhraseEqualTo m_eq;
 	PhraseLib *m_lib;
@@ -275,7 +267,6 @@ public:
 };
 
 class PhraseExactLessThanByOffset
-	: public std::binary_function <uint32, uint32, bool>
 {
 	PhraseExactLessThan m_exlt;
 	PhraseLib *m_lib;
@@ -290,7 +281,6 @@ public:
 };
 
 class PhraseExactEqualToByOffset
-	: public std::binary_function <uint32, uint32, bool>
 {
 	PhraseExactEqualTo m_exeq;
 	PhraseLib *m_lib;
@@ -671,8 +661,6 @@ Phrase::get_char (uint32 index) const
 {
 	return m_lib->get_phrase_content (m_offset, index);
 }
-
-#endif
 
 /*
 vi:ts=4:nowrap:ai

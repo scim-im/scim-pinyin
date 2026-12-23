@@ -11,8 +11,7 @@
  *
  */
 
-#if !defined (__SCIM_PINYIN_H)
-#define __SCIM_PINYIN_H
+#pragma once
 #include "config.h"
 #include "scim_stl_map.h"
 
@@ -533,7 +532,6 @@ public:
  * the user custom settings will be taken account into the comparison.
  */
 class PinyinKeyLessThan
-    : public std::binary_function <PinyinKey, PinyinKey, bool>
 {
     PinyinCustomSettings m_custom;
 public:
@@ -548,7 +546,6 @@ public:
  * between two pinyin keys.
  */
 class PinyinKeyEqualTo
-    : public std::binary_function <PinyinKey, PinyinKey, bool>
 {
     PinyinCustomSettings m_custom;
 public:
@@ -563,7 +560,6 @@ public:
  * between two pinyin keys.
  */
 class PinyinKeyExactLessThan
-    : public std::binary_function <PinyinKey, PinyinKey, bool>
 {
 public:
     bool operator () (PinyinKey lhs, PinyinKey rhs) const {
@@ -584,7 +580,6 @@ public:
  * between two pinyin keys.
  */
 class PinyinKeyExactEqualTo
-    : public std::binary_function <PinyinKey, PinyinKey, bool>
 {
 public:
     bool operator () (PinyinKey lhs, PinyinKey rhs) const {
@@ -1107,8 +1102,6 @@ operator << (std::ostream& os, const PinyinEntry &entry)
 {
     return entry.output_text (os);
 }
-
-#endif
 
 /*
 vi:ts=4:nowrap:ai:expandtab
