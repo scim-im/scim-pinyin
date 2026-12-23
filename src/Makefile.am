@@ -17,10 +17,9 @@
 
 MAINTAINERCLEANFILES	= Makefile.in
 
-INCLUDES		= -I$(top_builddir) \
+AM_CPPFLAGS		= -I$(top_builddir) \
 	    		  -I$(top_srcdir) \
 			  -I$(top_srcdir)/src \
-			  -I$(top_srcdir)/intl \
 			  -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
 			  -DSCIM_PINYIN_LOCALEDIR=\"$(datadir)/locale\" \
 			  -DSCIM_PINYIN_DATADIR=\"@SCIM_PINYIN_DATADIR@\" \
@@ -50,7 +49,7 @@ libpinyin_la_SOURCES	= scim_pinyin.cpp \
 
 libpinyin_la_CFLAGS	= @SCIM_CFLAGS@
 libpinyin_la_CXXFLAGS	= @SCIM_CFLAGS@
-libpinyin_la_LDFLAGS	= @SCIM_LIBS@ 
+libpinyin_la_LIBADD	= @SCIM_LIBS@
 
 moduledir		= @SCIM_MODULEDIR@/IMEngine
 module_LTLIBRARIES	= pinyin.la
@@ -61,13 +60,10 @@ pinyin_la_CFLAGS	= @SCIM_CFLAGS@
 pinyin_la_CXXFLAGS	= @SCIM_CFLAGS@
 
 pinyin_la_LDFLAGS	= -avoid-version \
-		     	  -rpath $(moduledir) \
 			  -module \
-			  @LIBTOOL_EXPORT_OPTIONS@ \
-			  @SCIM_LIBS@ \
-			  @LTLIBINTL@
+			  @LIBTOOL_EXPORT_OPTIONS@
 
-pinyin_la_LIBADD	= libpinyin.la
+pinyin_la_LIBADD	= libpinyin.la @SCIM_LIBS@ @LTLIBINTL@
 
 if SCIM_BUILD_SETUP
 SETUP_MODULE = pinyin-imengine-setup.la
@@ -83,12 +79,10 @@ pinyin_imengine_setup_la_CFLAGS  = @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@
 pinyin_imengine_setup_la_CXXFLAGS= @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@
 
 pinyin_imengine_setup_la_LDFLAGS = -avoid-version \
-				 -rpath $(setupmoduledir) \
 				 -module \
-				 @LIBTOOL_EXPORT_OPTIONS@ \
-				 @SCIM_LIBS@ \
-				 @SCIM_GTKUTILS_LIBS@ \
-			  	 @LTLIBINTL@
+				 @LIBTOOL_EXPORT_OPTIONS@
+
+pinyin_imengine_setup_la_LIBADD = @SCIM_GTKUTILS_LIBS@ @SCIM_LIBS@ @LTLIBINTL@
 
 if ENABLE_TOOLS
 TOOLS = make-pinyin make-phrase make-pinyin-phrase
@@ -98,15 +92,21 @@ noinst_PROGRAMS		= $(TOOLS)
 
 make_pinyin_SOURCES	= make_pinyin.cpp
 make_pinyin_CXXFLAGS	= @SCIM_CFLAGS@
-make_pinyin_LDFLAGS	= @SCIM_LIBS@
-make_pinyin_LDADD	= libpinyin.la
+make_pinyin_LDADD	= libpinyin.la @SCIM_LIBS@
 
 make_phrase_SOURCES	= make_phrase.cpp
 make_phrase_CXXFLAGS	= @SCIM_CFLAGS@
-make_phrase_LDFLAGS	= @SCIM_LIBS@
-make_phrase_LDADD	= libpinyin.la
+make_phrase_LDADD	= libpinyin.la @SCIM_LIBS@
 
 make_pinyin_phrase_SOURCES	= make_pinyin_phrase.cpp
 make_pinyin_phrase_CXXFLAGS	= @SCIM_CFLAGS@
-make_pinyin_phrase_LDFLAGS	= @SCIM_LIBS@
-make_pinyin_phrase_LDADD	= libpinyin.la
+make_pinyin_phrase_LDADD	= libpinyin.la @SCIM_LIBS@
+
+# SCIM loads modules with dlopen(3); the libtool archives are not needed.
+install-data-hook:
+	rm -f $(DESTDIR)$(moduledir)/pinyin.la
+	rm -f $(DESTDIR)$(setupmoduledir)/pinyin-imengine-setup.la
+
+uninstall-hook:
+	rm -f $(DESTDIR)$(moduledir)/pinyin.so
+	rm -f $(DESTDIR)$(setupmoduledir)/pinyin-imengine-setup.so

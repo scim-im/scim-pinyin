@@ -15,29 +15,10 @@
 ## along with this program; if not, write to the Free Software
 ## Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-## @start 1
-AUX_DIST                = $(ac_aux_dir)/config.guess \
-			$(ac_aux_dir)/config.sub \
-			$(ac_aux_dir)/install-sh \
-			$(ac_aux_dir)/ltconfig \
-			$(ac_aux_dir)/ltmain.sh \
-			$(ac_aux_dir)/missing \
-			$(ac_aux_dir)/depcomp
+EXTRA_DIST		= bootstrap scim-pinyin.spec
 
-EXTRA_DIST		= config.rpath mkinstalldirs  bootstrap scim-pinyin.spec
+SUBDIRS 		= src data po
 
-## @end 1
-
-if SCIM_PINYIN_ENABLE_SKIM_SUPPORT
-SKIM_SUBDIR=skim
-endif
-
-AUTOMAKE_OPTIONS 	= gnu
-SUBDIRS 		= src data po # $(SKIM_SUBDIR)
-
-## @start 1
-MAINTAINERCLEANFILES 	= Makefile.in aclocal.m4 configure config.h.in $(AUX_DIST)
-
-CLEANFILES		= *.bak src/*.bak 
+CLEANFILES		= *.bak src/*.bak
 
 ACLOCAL_AMFLAGS = -I m4
