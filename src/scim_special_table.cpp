@@ -330,7 +330,7 @@ SpecialTable::get_date (int type) const
 			cur_time.tm_year, cur_time.tm_mon, cur_time.tm_mday);
 		result = String (buf);
 	} else if (type <= 4) {
-		const char ** numbers;
+		const char ** numbers = __chinese_number_little_simp;
 		switch (type) {
 			case 1: numbers = __chinese_number_little_simp; break;
 			case 2: numbers = __chinese_number_little_trad; break;

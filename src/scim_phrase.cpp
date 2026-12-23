@@ -797,7 +797,7 @@ PhraseLib::get_phrase_relation (const Phrase & first, const Phrase & second, boo
 		PhraseRelationMap::const_iterator it =
 			m_phrase_relation_map.find (
 				std::make_pair (lhs.get_phrase_offset (), rhs.get_phrase_offset ()));
-		if (it != m_phrase_relation_map.end ());
+		if (it != m_phrase_relation_map.end ())
 			return it->second;
 	}
 
