@@ -216,9 +216,8 @@ PinyinFactory::init ()
           "EnEng","InIng", 0};
 
 
-    m_user_data_directory     = home_dir +
-                                String (SCIM_PATH_DELIM_STRING) +
-                                String (".scim") + 
+    // Relative paths in the config are still relative to home_dir.
+    m_user_data_directory     = scim_get_user_data_dir () +
                                 String (SCIM_PATH_DELIM_STRING) +
                                 String ("pinyin");
 
