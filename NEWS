@@ -1,0 +1,9 @@
+2026-12-25 Tz-Huan Huang <tzhuan@gmail.com> 1.0.0
+* requires scim 1.5.0 and a C++17 compiler
+* setup UI ported to GTK 4
+* user data follows scim's user data directory ($XDG_CONFIG_HOME/scim;
+  an existing ~/.scim keeps being used)
+* fix a phrase relation lookup that always succeeded, and the date of
+  unknown special-table types
+* the unmaintained skim (KDE 3) setup UI is removed
+* no libtool archives (.la) are installed
